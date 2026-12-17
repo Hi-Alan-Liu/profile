@@ -10,6 +10,7 @@
     <meta name="author" content="劉穎 Alan Liu">
     <meta name="theme-color" content="#5e2ced">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://hi-alan-liu.github.io/profile/">
 
     <meta property="og:type" content="profile">
@@ -29,10 +30,42 @@
     <meta name="twitter:image" content="https://hi-alan-liu.github.io/profile/assets/images/og-cover.png">
     
     <!--====== Title ======-->
-    <title>劉穎｜Alan Liu</title>
+    <title>劉穎 Alan Liu｜全端工程師 ‧ 經歷與作品</title>
 
     <!--====== Favicon Icon ======-->
     <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+
+    <!--====== 結構化資料（Google 人物 / 個人檔案頁） ======-->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://hi-alan-liu.github.io/profile/",
+      "name": "劉穎 Alan Liu｜全端工程師 ‧ 經歷與作品",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": { "@id": "https://hi-alan-liu.github.io/#website" },
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://hi-alan-liu.github.io/#person",
+        "name": "劉穎",
+        "alternateName": "Alan Liu",
+        "jobTitle": "全端工程師",
+        "description": "8 年全端開發經驗，專長 ASP.NET (C#)、Vue.js、Ruby on Rails，熟悉 AWS / GCP 雲端架構，並帶領團隊導入 Claude Code AI 輔助開發。",
+        "url": "https://hi-alan-liu.github.io/profile/",
+        "image": "https://hi-alan-liu.github.io/profile/assets/images/alan.png",
+        "worksFor": { "@type": "Organization", "name": "亞家管理顧問股份有限公司" },
+        "address": { "@type": "PostalAddress", "addressLocality": "高雄", "addressCountry": "TW" },
+        "knowsAbout": ["ASP.NET", "C#", "Vue.js", "Ruby on Rails", "MS SQL", "AWS", "GCP", "Claude Code", "全端開發"],
+        "sameAs": [
+          "https://github.com/Hi-Alan-Liu",
+          "https://hi-alan-liu.github.io/",
+          "https://hi-alan-liu.github.io/blog/",
+          "https://www.facebook.com/profile.php?id=100000406351114",
+          "https://www.instagram.com/alan_jun_cat/"
+        ]
+      }
+    }
+    </script>
 
     <!--====== Bootstrap css ======-->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -71,7 +104,7 @@
                         <nav class="navbar navbar-expand-lg">
                             
                             <a class="navbar-brand" href="index.html">
-                                <img src="assets/images/favicon.png" alt="hero" width="40">
+                                <img src="assets/images/favicon.png" alt="劉穎 Alan Liu" width="40">
                             </a> <!-- Logo -->
                             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                                 <span class="toggler-icon"></span>
@@ -131,7 +164,7 @@
                     <div class="col-xl-5 col-lg-6">
                         <div class="header-content-right">
                             <h4 class="sub-title">Hello, I’m</h4>
-                            <h1 class="title"><span class="grad-text">Alan Liu</span> 😎</h1>
+                            <h1 class="title"><span class="sr-only">劉穎 </span><span class="grad-text">Alan Liu</span> 😎<span class="sr-only">｜全端工程師</span></h1>
                             <p><span id="typed-roles"></span></p>
                             <p class="hero-pitch">8 年全端開發經驗 ‧ ASP.NET (C#) / Vue.js / AWS・GCP ‧ 現居高雄</p>
                             <div class="hero-cta">
