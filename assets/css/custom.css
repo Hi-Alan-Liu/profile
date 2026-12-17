@@ -203,6 +203,17 @@ img {
     transform: translateX(3px);
 }
 
+.pf-actions .pf-soon {
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px dashed rgba(255, 255, 255, 0.5);
+    cursor: default;
+}
+
 /*------------------------------------------------------
   Portfolio: collapse extra works behind a toggle
 ------------------------------------------------------*/
