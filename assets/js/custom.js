@@ -131,6 +131,49 @@
     if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
 
     /*--------------------------------------------------
+      Portfolio media gallery (several images and/or videos per work)
+      data-media='[{"src": "a.jpg"}, {"video": "wide.mp4", "poster": "wide.jpg",
+                    "videoNarrow": "tall.mp4", "posterNarrow": "tall.jpg"}]'
+      The *Narrow variants are used on portrait / phone-sized screens.
+      Falls back to the plain href when Magnific Popup is unavailable.
+    --------------------------------------------------*/
+    var $ = window.jQuery;
+    if ($ && $.magnificPopup) {
+        document.querySelectorAll('.pf-media').forEach(function (link) {
+            var media;
+            try { media = JSON.parse(link.getAttribute('data-media')); } catch (err) { return; }
+            if (!media || !media.length) { return; }
+
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                var narrow = window.innerWidth < 768 || window.innerHeight > window.innerWidth;
+
+                var items = media.map(function (m) {
+                    if (!m.video) { return { src: m.src, type: 'image' }; }
+
+                    var wrap = document.createElement('div');
+                    wrap.className = 'pf-video-popup';
+                    var video = document.createElement('video');
+                    video.controls = true;
+                    video.preload = 'metadata';
+                    video.setAttribute('playsinline', '');
+                    video.src = (narrow && m.videoNarrow) || m.video;
+                    var poster = (narrow && m.posterNarrow) || m.poster;
+                    if (poster) { video.poster = poster; }
+                    wrap.appendChild(video);
+                    return { src: wrap, type: 'inline' };
+                });
+
+                $.magnificPopup.open({
+                    items: items,
+                    gallery: { enabled: items.length > 1 },
+                    closeBtnInside: false
+                });
+            });
+        });
+    }
+
+    /*--------------------------------------------------
       Portfolio show-more toggle
     --------------------------------------------------*/
     var toggleBtn = document.getElementById('work-toggle');
